@@ -1,10 +1,23 @@
+"""Optional live smoke test. Importing this module makes no API calls."""
+import os
+
 from google import genai
 
-client = genai.Client(api_key="AIzaSyA_UC4S9LRJVXKo1DtVgB6zxl2gaHqKkxc")
 
-response = client.models.generate_content(
-    model="models/gemini-2.5-flash",
-    contents="Say hello"
-)
+def main():
+    key = os.getenv("GEMINI_API_KEY")
+    if not key:
+        raise SystemExit("Set GEMINI_API_KEY before running this live test.")
+    try:
+        with genai.Client(api_key=key) as client:
+            response = client.models.generate_content(
+                model=os.getenv("GEMINI_MODEL", "models/gemini-2.5-flash"),
+                contents="Say hello",
+            )
+            print(response.text)
+    except Exception:
+        raise SystemExit("Request failed. Check your key, model and quota.") from None
 
-print(response.text)
+
+if __name__ == "__main__":
+    main()

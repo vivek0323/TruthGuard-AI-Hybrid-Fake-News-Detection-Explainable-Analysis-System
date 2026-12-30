@@ -12,14 +12,9 @@ from google import genai
 # CONFIGURATION
 # ==============================
 
-# Set Tesseract Path (Windows)
-pytesseract.pytesseract.tesseract_cmd = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
-
-# 🔐 PUT YOUR WORKING API KEY HERE
-API_KEY = "AIzaSyA_UC4S9LRJVXKo1DtVgB6zxl2gaHqKkxc"
-
-# Initialize Gemini Client (NEW SDK)
-client = genai.Client(api_key=API_KEY)
+# Use the system PATH unless a custom executable is configured.
+if os.getenv("TESSERACT_CMD"):
+    pytesseract.pytesseract.tesseract_cmd = os.environ["TESSERACT_CMD"]
 
 app = Flask(__name__)
 
@@ -112,17 +107,17 @@ Article:
 {text[:3000]}
 """
 
-    try:
-        response = client.models.generate_content(
-            model="models/gemini-2.5-flash",
-            contents=prompt
-        )
-
-        ai_text = response.text
-
-    except Exception as e:
-        print("Gemini Error:", e)
-        ai_text = f"Gemini Error: {str(e)}"
+    ai_text = "Gemini analysis is off. Only the local prediction is shown."
+    if os.getenv("GEMINI_API_KEY"):
+        try:
+            with genai.Client(api_key=os.environ["GEMINI_API_KEY"]) as client:
+                response = client.models.generate_content(
+                    model=os.getenv("GEMINI_MODEL", "models/gemini-2.5-flash"),
+                    contents=prompt,
+                )
+                ai_text = response.text or "No Gemini analysis was returned."
+        except Exception:
+            ai_text = "Gemini analysis unavailable. Check your key, model and quota."
 
     return render_template(
         "result.html",
@@ -140,4 +135,4 @@ def open_browser():
 
 if __name__ == "__main__":
     threading.Timer(1.5, open_browser).start()
-    app.run(debug=True, use_reloader=False)
+    app.run(debug=False, use_reloader=False)

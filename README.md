@@ -1,298 +1,63 @@
-# TruthGuard AI 🛡️  
-### Hybrid Fake News Detection & Explainable AI Analysis System
+# TruthGuard AI
 
-TruthGuard AI is an AI-powered web application that detects fake news articles using Machine Learning and enhances prediction transparency using Generative AI.  
+TruthGuard is a Flask app for exploring how machine learning classifies news
+articles. Upload a PDF or an image. PyPDF2 or Tesseract extracts the text,
+a TF-IDF vectorizer converts it into features, and a trained classifier
+predicts a label. Gemini provides a separate analysis of claims and language.
 
-The system combines traditional supervised ML models with Gemini 2.5 Flash to provide credibility classification along with detailed explainable analysis.
+The label is a model prediction. The generated commentary can be wrong and
+does not explain the classifier's internal decisions. Verify claims using
+independent sources. When Gemini is enabled, the first 3,000 characters are sent to Google for analysis. Use only
+public, non-sensitive samples.
 
----
+## How training works
 
-## 🚀 Features
+The training script compares logistic regression, Multinomial Naive Bayes,
+Linear SVM, Random Forest, KNN and XGBoost. It saves the classifier with
+the highest F1 score on the evaluation split. That score is used for model
+selection and should not be treated as an independent estimate of accuracy.
 
-- 🧠 Machine Learning-based Fake News Detection
-- 📊 TF-IDF Text Vectorization
-- 🌲 Random Forest (Best Performing Model)
-- 📈 Precision, Recall, F1 Score Evaluation
-- 📄 PDF Upload Support
-- 🖼 Image Upload with OCR (Tesseract)
-- 🤖 Gemini 2.5 Flash AI Analysis
-- 🔍 Bias & Misinformation Detection
-- 📋 Fact-check Suggestions
-- 🌐 Flask Web Application
+## Local setup
 
----
+Install Python 3.11 and Tesseract OCR. On macOS with Homebrew, run
+`brew install tesseract`. Ensure `tesseract --version` works or set
+`TESSERACT_CMD` to the full executable path.
 
-## 🏗️ System Architecture
+```bash
+git clone https://github.com/vivek0323/TruthGuard-AI-Hybrid-Fake-News-Detection-Explainable-Analysis-System.git
+cd TruthGuard-AI-Hybrid-Fake-News-Detection-Explainable-Analysis-System
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
 
-User Upload (PDF/Image)  
-↓  
-Text Extraction (PyPDF2 / OCR)  
-↓  
-Text Preprocessing  
-↓  
-TF-IDF Vectorization  
-↓  
-Random Forest Classification  
-↓  
-Confidence Score  
-↓  
-Gemini AI Explainable Analysis  
-↓  
-Result Displayed on Web Interface  
+On Windows PowerShell, use `py -3.11 -m venv .venv` and activate with
+`.venv\Scripts\Activate.ps1` before installing dependencies.
 
----
+## Run locally
 
-## 🧠 Machine Learning Models Used
+Only load joblib files you trust. To regenerate the model and vectorizer
+from the included CSV files, run `python train_model.py` in the same environment.
+This replaces both model files and may download NLTK resources.
 
-- Logistic Regression  
-- Multinomial Naive Bayes  
-- Linear SVM  
-- K-Nearest Neighbors  
-- Random Forest (Final Selected Model)
+Run `python app.py` for local classification without a key. To enable optional Gemini analysis, create a private Gemini API key in Google AI Studio. In macOS Terminal
+using zsh, enter the following and paste your key at the hidden prompt.
 
-### ✅ Best Model:
-Random Forest  
-- High Accuracy  
-- Balanced Precision & Recall  
-- Strong F1 Score  
-
----
-
-## 📊 Evaluation Metrics
-
-- Accuracy
-- Precision
-- Recall
-- F1 Score
-
-F1 Score was prioritized to handle class imbalance effectively.
-
----
-
-## 🤖 Generative AI Integration
-
-Model Used:
-`models/gemini-2.5-flash`
-
-AI provides:
-
-- Article Summary
-- Misleading Content Detection
-- Emotional Bias Analysis
-- Suspicious Claims Identification
-- Fact-Checking Suggestions
-
-This enables Explainable AI (XAI) integration.
-
----
-
-## 🛠️ Tech Stack
-
-- Python
-- Scikit-learn
-- Flask
-- PyPDF2
-- Pytesseract OCR
-- Google Gemini API (2.5 Flash)
-- HTML/CSS
-- Joblib
-
----
-
-## 📂 Project Structure
-# TruthGuard AI 🛡️  
-### Hybrid Fake News Detection & Explainable AI Analysis System
-
-TruthGuard AI is an AI-powered web application that detects fake news articles using Machine Learning and enhances prediction transparency using Generative AI.  
-
-The system combines traditional supervised ML models with Gemini 2.5 Flash to provide credibility classification along with detailed explainable analysis.
-
----
-
-## 🚀 Features
-
-- 🧠 Machine Learning-based Fake News Detection
-- 📊 TF-IDF Text Vectorization
-- 🌲 Random Forest (Best Performing Model)
-- 📈 Precision, Recall, F1 Score Evaluation
-- 📄 PDF Upload Support
-- 🖼 Image Upload with OCR (Tesseract)
-- 🤖 Gemini 2.5 Flash AI Analysis
-- 🔍 Bias & Misinformation Detection
-- 📋 Fact-check Suggestions
-- 🌐 Flask Web Application
-
----
-
-## 🏗️ System Architecture
-
-User Upload (PDF/Image)  
-↓  
-Text Extraction (PyPDF2 / OCR)  
-↓  
-Text Preprocessing  
-↓  
-TF-IDF Vectorization  
-↓  
-Random Forest Classification  
-↓  
-Confidence Score  
-↓  
-Gemini AI Explainable Analysis  
-↓  
-Result Displayed on Web Interface  
-
----
-
-## 🧠 Machine Learning Models Used
-
-- Logistic Regression  
-- Multinomial Naive Bayes  
-- Linear SVM  
-- K-Nearest Neighbors  
-- Random Forest (Final Selected Model)
-
-### ✅ Best Model:
-Random Forest  
-- High Accuracy  
-- Balanced Precision & Recall  
-- Strong F1 Score  
-
----
-
-## 📊 Evaluation Metrics
-
-- Accuracy
-- Precision
-- Recall
-- F1 Score
-
-F1 Score was prioritized to handle class imbalance effectively.
-
----
-
-## 🤖 Generative AI Integration
-
-Model Used:
-`models/gemini-2.5-flash`
-
-AI provides:
-
-- Article Summary
-- Misleading Content Detection
-- Emotional Bias Analysis
-- Suspicious Claims Identification
-- Fact-Checking Suggestions
-
-This enables Explainable AI (XAI) integration.
-
----
-
-## 🛠️ Tech Stack
-
-- Python
-- Scikit-learn
-- Flask
-- PyPDF2
-- Pytesseract OCR
-- Google Gemini API (2.5 Flash)
-- HTML/CSS
-- Joblib
-
----
-
-## 📂 Project Structure
-TruthGuard-AI/
-│
-├── app.py
-├── best_model.pkl
-├── vectorizer.pkl
-├── templates/
-│ ├── index.html
-│ └── result.html
-├── static/
-├── requirements.txt
-├── README.md
-└── .gitignore
-
----
-
-## ⚙️ Installation & Setup
-
-### 1️⃣ Clone Repository
-git clone https://github.com/vivek0323/AI-Fake-News-Detection.git
-
-cd AI-Fake-News-Detection
-
----
-
-### 2️⃣ Create Virtual Environment
-python -m venv venv
-venv\Scripts\activate
-
----
-
-### 3️⃣ Install Dependencies
-pip install -r requirements.txt
-
----
-
-### 4️⃣ Install Tesseract OCR (For Image Support)
-
-Download from:
-https://github.com/UB-Mannheim/tesseract/wiki
-
-Set path in app.py:
-pytesseract.pytesseract.tesseract_cmd = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
-
----
-
-### 5️⃣ Add Gemini API Key
-
-Replace in app.py:
-API_KEY = "YOUR_API_KEY"
-
----
-
-### 6️⃣ Run Application
+```zsh
+read -s "GEMINI_API_KEY?Gemini API key: "
+export GEMINI_API_KEY
 python app.py
+```
 
-The browser will open automatically at:
-http://127.0.0.1:5000
+For other shells, set the GEMINI_API_KEY environment variable using your
+shell's secret prompt or a credential manager. If necessary, set GEMINI_MODEL
+to a model available to your account. Never commit credentials.
 
----
+Visit http://127.0.0.1:5000 and try a short text PDF and a clear image
+of the same article. Compare the outputs to check for OCR errors.
+Running `python test_gemini.py` makes a live API request and may incur costs.
 
-## 🎯 Why This Project is Unique
+## Contributing and licensing
 
-- Combines ML + LLM
-- Provides Explainable AI output
-- Supports real-world document input
-- Industry-style deployment
-- Production-ready pipeline
-
----
-
-## 🔮 Future Enhancements
-
-- Confusion Matrix Visualization
-- SHAP Explainability
-- Cloud Deployment (Render/Railway)
-- Real-time News URL Scraper
-- User History Tracking
-- API Version of the Model
-
----
-
-## 👨‍💻 Author
-
-Vivek G  
-B.Tech Computer Science & Engineering  
-AI/ML Enthusiast  
-
-GitHub: https://github.com/vivek0323  
-
----
-
-## 📜 License
-
-This project is for educational and research purposes.
+See [CONTRIBUTING.md](CONTRIBUTING.md). Check the original terms of the
+datasets and model artifacts before redistributing them.

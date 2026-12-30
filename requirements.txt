@@ -1,0 +1,11 @@
+Flask
+google-genai>=1.30.0
+joblib
+nltk
+numpy
+pandas
+Pillow
+PyPDF2
+pytesseract
+scikit-learn
+xgboost
