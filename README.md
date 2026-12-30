@@ -57,7 +57,15 @@ Visit http://127.0.0.1:5000 and try a short text PDF and a clear image
 of the same article. Compare the outputs to check for OCR errors.
 Running `python test_gemini.py` makes a live API request and may incur costs.
 
-## Contributing and licensing
+## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Check the original terms of the
-datasets and model artifacts before redistributing them.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for testing and pull request guidance.
+
+## License
+
+TruthGuard's original source code and accompanying documentation are available
+under the [MIT License](LICENSE).
+
+This license excludes datasets, trained models, serialized vectorizers and
+third-party assets or dependencies. Check their respective terms before reuse
+or redistribution.
